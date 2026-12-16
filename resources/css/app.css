@@ -1460,6 +1460,60 @@ body.is-work-lightbox-open {
     outline-offset: -2px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .work-pad__link--hover-cursor {
+        cursor: pointer;
+    }
+
+    .work-pad__link--hover-cursor .work-pad__img {
+        transition:
+            filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.55s ease-in-out;
+        transform: scale(1);
+    }
+
+    .work-pad__link--hover-cursor.is-hover-cursor-active .work-pad__img {
+        transform: scale(1.07);
+    }
+
+    .work-pad__hover-cursor {
+        position: absolute;
+        z-index: 4;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(4.25rem, 11vw, 5.25rem);
+        height: clamp(4.25rem, 11vw, 5.25rem);
+        border-radius: 50%;
+        background-color: #000;
+        color: #fff;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+        transition:
+            opacity 0.38s ease-in-out,
+            transform 0.42s ease-in-out;
+        will-change: transform, opacity, left, top;
+    }
+
+    .work-pad__link--hover-cursor.is-hover-cursor-active .work-pad__hover-cursor {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-pad__link--hover-cursor .work-pad__img,
+    .work-pad__link--hover-cursor.is-hover-cursor-active .work-pad__img,
+    .work-pad__hover-cursor,
+    .work-pad__link--hover-cursor.is-hover-cursor-active .work-pad__hover-cursor {
+        transition: none;
+        transform: none;
+    }
+}
+
 #expertise,
 #teams {
     --expertise-copy-width: min(54rem, 100%);

@@ -16,7 +16,10 @@ const normalizePath = (path) => {
 
 export const getLenis = () => lenisInstance;
 
-const scrollToHash = (hash, { immediate = false } = {}) => {
+/** @param {number} t 0–1 */
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+const scrollToHash = (hash, { immediate = false, duration = 1.45 } = {}) => {
     if (!lenisInstance || !hash) {
         return;
     }
@@ -30,6 +33,8 @@ const scrollToHash = (hash, { immediate = false } = {}) => {
     lenisInstance.scrollTo(target, {
         offset: HEADER_SCROLL_OFFSET,
         immediate,
+        duration,
+        easing: easeInOutCubic,
     });
 };
 
@@ -70,7 +75,12 @@ const bindAnchorLinks = () => {
         }
 
         event.preventDefault();
-        scrollToHash(hash);
+
+        const duration = link.dataset.scrollDuration ? Number.parseFloat(link.dataset.scrollDuration) : 1.45;
+
+        scrollToHash(hash, {
+            duration: Number.isFinite(duration) ? duration : 1.45,
+        });
     });
 };
 

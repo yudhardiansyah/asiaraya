@@ -11,6 +11,7 @@ import { initInsightDetail } from './insightDetail.js';
 import { initCursorFollower } from './cursorFollower.js';
 import { initSmoothScroll } from './smoothScroll.js';
 import { initLucideIcons } from './lucide/initLucideIcons.js';
+import { initWorkPadHoverCursor } from './workPadHoverCursor.js';
 
 const initSiteHeaderScroll = () => {
     const header = document.querySelector('[data-site-header]');
@@ -163,4 +164,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initWorkDetailLightbox();
     initInsightDetail();
     initLucideIcons();
+    initWorkPadHoverCursor();
 });

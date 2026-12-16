@@ -4,6 +4,12 @@
 
 @section('content')
   @php
+    use App\Support\WorksCatalog;
+    use Illuminate\Support\Str;
+
+    $worksSlugByTitle = collect(WorksCatalog::projects())
+        ->mapWithKeys(fn(array $project): array => [$project['title'] => $project['slug']]);
+
     $heroHoverDir = public_path('images/hero-hover');
     $heroTrailImages = collect(glob($heroHoverDir . '/*') ?: [])
         ->filter(fn(string $path) => is_file($path))
@@ -17,11 +23,13 @@
     $buildWorkPadRow = static function (array $titles, int $imageOffset) use (
         $heroTrailImages,
         $workPadFallback,
+        $worksSlugByTitle,
     ): array {
         return collect($titles)
             ->map(
                 fn(string $title, int $index) => [
                     'title' => $title,
+                    'slug' => $worksSlugByTitle[$title] ?? Str::slug($title),
                     'image' => $heroTrailImages[$imageOffset + $index] ?? $workPadFallback,
                 ],
             )
@@ -109,10 +117,12 @@
         <span class="hero-word hero-word--5">Asia Raya Studio Arsitektur menciptakan ruang</span>
         <span class="hero-word hero-word--6">dimana cahaya, bentuk, dan emosi bertemu.</span>
       </p>
-      <a href="#about"
-        class="hero-word hero-word--7 shrink-0 inline-flex items-center justify-end gap-1.5 text-lg font-bold text-black/70 transition-opacity hover:opacity-60 md:ml-auto md:text-right">
-        Scroll to Explore
-        <x-lucide-icon name="arrow-down" class="h-6 w-6 shrink-0" stroke-width="2.5" aria-hidden="true" />
+      <a href="#about" data-scroll-duration="1.65"
+        class="hero-word hero-word--7 shrink-0 text-lg font-bold text-black/70 transition-opacity hover:opacity-60 md:ml-auto md:text-right">
+        <span class="inline-flex items-center gap-1.5">
+          Scroll to Explore
+          <x-lucide-icon name="arrow-down" class="h-5 w-5 shrink-0" stroke-width="2.5" aria-hidden="true" />
+        </span>
       </a>
     </div>
   </section>
@@ -166,9 +176,13 @@
             <div class="work-pad gap-0.5" role="list" data-animate-inview data-animate="slideInUp">
               @foreach ($workPadItems as $item)
                 <article class="work-pad__tile" role="listitem">
-                  <a class="work-pad__link" href="#work" aria-label="{{ $item['title'] }}">
+                  <a class="work-pad__link work-pad__link--hover-cursor" href="{{ route('works.show', $item['slug']) }}"
+                    data-work-pad-cursor aria-label="{{ $item['title'] }}">
                     <img class="work-pad__img" src="{{ $item['image'] }}" alt="" width="600" height="730"
                       loading="lazy" decoding="async" draggable="false">
+                    <span class="work-pad__hover-cursor" data-work-pad-hover-cursor aria-hidden="true">
+                      <x-lucide-icon name="arrow-up-right" class="h-5 w-5 shrink-0" stroke-width="2" />
+                    </span>
                     <span class="work-pad__caption">{{ strtoupper($item['title']) }}</span>
                   </a>
                 </article>

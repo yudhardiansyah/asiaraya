@@ -47,11 +47,11 @@ export const initPageTransition = () => {
             return true;
         }
 
-        if (from === worksPath && isWorksDetailPath(to)) {
+        if (transitionPaths.has(from) && isWorksDetailPath(to)) {
             return true;
         }
 
-        if (isWorksDetailPath(from) && to === worksPath) {
+        if (isWorksDetailPath(from) && (to === worksPath || transitionPaths.has(to))) {
             return true;
         }
 
@@ -59,11 +59,11 @@ export const initPageTransition = () => {
             return true;
         }
 
-        if (from === insightPath && isInsightDetailPath(to)) {
+        if (transitionPaths.has(from) && isInsightDetailPath(to)) {
             return true;
         }
 
-        if (isInsightDetailPath(from) && to === insightPath) {
+        if (isInsightDetailPath(from) && (to === insightPath || transitionPaths.has(to))) {
             return true;
         }
 
