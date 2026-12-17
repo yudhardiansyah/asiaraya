@@ -11,7 +11,7 @@
   };
 
   $menuLinks = [
-      ['label' => 'Beranda', 'href' => url('/'), 'key' => 'home'],
+      ['label' => 'Home', 'href' => url('/'), 'key' => 'home'],
       ['label' => 'Studio', 'href' => route('studio'), 'key' => 'studio'],
       ['label' => 'Works', 'href' => route('works'), 'key' => 'works'],
       ['label' => 'Insight', 'href' => route('insight'), 'key' => 'insight'],
@@ -34,7 +34,8 @@
         <a href="{{ $link['href'] }}" @class([
             'site-nav__link font-medium tracking-tight text-black transition-opacity hover:opacity-60',
             'is-active' => $isActive,
-        ]) @if ($isActive) aria-current="page" @endif>
+        ])
+          @if ($isActive) aria-current="page" @endif>
           {{ $link['label'] }}
         </a>
       @endforeach
@@ -64,7 +65,8 @@
             <a href="{{ $link['href'] }}" @class([
                 'site-nav__link site-nav__link--mobile border-b border-black/5 py-3 text-lg font-light tracking-tight text-black transition-opacity last:border-b-0 hover:opacity-60',
                 'is-active' => $isActive,
-            ]) @if ($isActive) aria-current="page" @endif>
+            ])
+              @if ($isActive) aria-current="page" @endif>
               {{ $link['label'] }}
             </a>
           @endforeach
