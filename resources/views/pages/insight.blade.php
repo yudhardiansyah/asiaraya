@@ -27,12 +27,13 @@
     <section class="insight-grid-section section-default section-default--no-pt">
       <p class="insight-grid-section__label text-xs sm:text-sm uppercase tracking-widest text-black/60">insight</p>
 
-      <div class="insight-grid" role="list">
+      <div class="insight-grid__wrap">
+        <div class="insight-grid" role="list">
         @foreach ($insightPosts as $post)
           <article class="insight-grid__item" role="listitem" data-animate-inview data-animate="slideInUp">
             <div class="insight-grid__meta">
               <p class="insight-grid__date">{{ $post['date'] }}</p>
-              <h2 class="insight-grid__title lowercase">{{ $post['title'] }}</h2>
+              <h2 class="insight-grid__title">{{ $post['title'] }}</h2>
             </div>
             <a href="{{ route('insight.show', $post['slug']) }}" class="insight-grid__link insight-grid__link--hover-cursor"
               data-work-pad-cursor aria-label="{{ $post['title'] }}, {{ $post['date'] }}">
@@ -44,6 +45,7 @@
             </a>
           </article>
         @endforeach
+        </div>
       </div>
     </section>
   </div>

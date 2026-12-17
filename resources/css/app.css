@@ -354,7 +354,7 @@ html.is-page-entering [data-site-page] {
 .works-hero__copy {
     margin-top: clamp(2.25rem, 5.5vh, 5rem);
     max-width: min(100%, 72rem);
-    font-size: clamp(1.625rem, 1.1rem + 2.35vw, 3.5rem);
+    font-size: clamp(1.25rem, 1rem + 1.35vw, 2.25rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
     text-wrap: pretty;
@@ -683,21 +683,38 @@ html.is-page-entering [data-site-page] {
     padding-bottom: clamp(4rem, 10vw, 7rem);
 }
 
+.insight-grid-section__label {
+    padding-inline: var(--section-inline-pad);
+}
+
+.insight-grid__wrap {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-inline: var(--section-inline-pad);
+}
+
 .insight-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4.5vw, 3.25rem) clamp(0.625rem, 1.25vw, 0.875rem);
-    margin-top: clamp(2.5rem, 6vw, 4rem);
+    column-gap: 0.125rem; /* 2px — sama work-pad gap-0.5 */
+    row-gap: clamp(2.75rem, 9vw, 4.25rem);
+    width: 100%;
 }
 
 @media (min-width: 1024px) {
     .insight-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        row-gap: clamp(4rem, 11vw, 5.5rem);
     }
 }
 
+.insight-grid__item {
+    min-width: 0;
+}
+
 .insight-grid__meta {
-    margin-bottom: clamp(0.65rem, 1.5vw, 0.85rem);
+    margin-bottom: 0.75rem;
 }
 
 .insight-grid__date {
@@ -709,10 +726,11 @@ html.is-page-entering [data-site-page] {
 
 .insight-grid__title {
     margin-top: 0.35rem;
-    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+    font-size: clamp(0.625rem, 0.58rem + 0.2vw, 0.75rem);
     font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .insight-grid__link {
@@ -1650,6 +1668,10 @@ body.is-work-lightbox-open {
 
 .section-default--no-pt {
     padding-top: 0;
+}
+
+.insight-grid-section.section-default {
+    padding-inline: 0;
 }
 
 .expertise-page__block--services.section-default,
