@@ -4,7 +4,8 @@
 
 @section('content')
   {{-- Section Hero (fixed; konten di bawah menutupi) --}}
-  <section id="hero" data-hero class="works-hero fixed inset-0 z-0 flex h-dvh w-full flex-col bg-white text-black">
+  <section id="hero" data-hero
+    class="works-hero works-hero--expertise fixed inset-0 z-0 flex h-dvh w-full flex-col bg-white text-black">
     <div
       class="works-hero__inner mx-auto flex h-full w-full max-w-[100rem] flex-col px-6 pb-8 pt-22 md:px-10 md:pb-10 md:pt-27">
       <figure class="works-hero__figure">

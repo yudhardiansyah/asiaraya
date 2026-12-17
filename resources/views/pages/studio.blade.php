@@ -88,15 +88,17 @@
   {{-- Section Impact --}}
   <section id="impact" data-impact class="impact-section relative flex min-h-dvh flex-col bg-white text-black">
     <div class="section-default relative flex min-h-0 flex-1 flex-col">
-      <div class="flex flex-row gap-2">
+      <div class="impact-section__header">
         <p class="impact-section__label text-xs sm:text-sm uppercase tracking-widest text-black/60">
           Impact
         </p>
 
-        <h2 class="impact-section__headline lowercase font-normal text-black text-left" data-animate-inview
-          data-animate="slideInUp">
-          kami adalah <br> <span class="impact-section__headline-emphasis">kreator</span> dengan nilai.
-        </h2>
+        <div class="impact-section__headline-stage">
+          <h2 class="impact-section__headline lowercase font-normal text-black" data-animate-inview
+            data-animate="slideInUp">
+            kami adalah <br> <span class="impact-section__headline-emphasis">kreator</span> dengan nilai.
+          </h2>
+        </div>
       </div>
       <div class="clients-stats impact-section__stats" data-clients-count data-animate-inview data-animate="slideInUp">
         @foreach ($impactStats as $stat)

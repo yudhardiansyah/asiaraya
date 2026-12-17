@@ -7,8 +7,9 @@
     use App\Support\WorksCatalog;
     use Illuminate\Support\Str;
 
-    $worksSlugByTitle = collect(WorksCatalog::projects())
-        ->mapWithKeys(fn(array $project): array => [$project['title'] => $project['slug']]);
+    $worksSlugByTitle = collect(WorksCatalog::projects())->mapWithKeys(
+        fn(array $project): array => [$project['title'] => $project['slug']],
+    );
 
     $heroHoverDir = public_path('images/hero-hover');
     $heroTrailImages = collect(glob($heroHoverDir . '/*') ?: [])
@@ -321,7 +322,7 @@
               <li class="clients-roster__item">{{ $name }}</li>
             @endforeach
           </ul>
-          <a class="clients-roster__link" href="#clients">More About Clients</a>
+          <a class="clients-roster__link" href="#clients">Lihat Lebih Lanjut</a>
         </div>
       </div>
     </section>

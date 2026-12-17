@@ -34,10 +34,13 @@
               <p class="insight-grid__date">{{ $post['date'] }}</p>
               <h2 class="insight-grid__title lowercase">{{ $post['title'] }}</h2>
             </div>
-            <a href="{{ route('insight.show', $post['slug']) }}" class="insight-grid__link"
-              aria-label="{{ $post['title'] }}, {{ $post['date'] }}">
+            <a href="{{ route('insight.show', $post['slug']) }}" class="insight-grid__link insight-grid__link--hover-cursor"
+              data-work-pad-cursor aria-label="{{ $post['title'] }}, {{ $post['date'] }}">
               <img src="{{ $post['image'] }}" alt="" class="insight-grid__img" width="600" height="600" loading="lazy"
-                decoding="async">
+                decoding="async" draggable="false">
+              <span class="work-pad__hover-cursor" data-work-pad-hover-cursor aria-hidden="true">
+                <x-lucide-icon name="arrow-up-right" class="h-5 w-5 shrink-0" stroke-width="2" />
+              </span>
             </a>
           </article>
         @endforeach

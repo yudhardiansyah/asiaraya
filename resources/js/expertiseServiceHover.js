@@ -1,4 +1,4 @@
-const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
+const HOVER_PREVIEW_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 640px)';
 const CURSOR_PREVIEW_GAP_PX = 20;
 const HOVER_ROOT_SELECTOR = '[data-expertise-hover]';
 const HOVER_PREVIEW_SELECTOR = '[data-expertise-hover-preview]';
@@ -107,7 +107,7 @@ const bindExpertiseHoverPreview = (host, ease) => {
 };
 
 export const initExpertiseServiceHover = () => {
-    if (!window.matchMedia(FINE_POINTER_QUERY).matches) {
+    if (!window.matchMedia(HOVER_PREVIEW_QUERY).matches) {
         return;
     }
 

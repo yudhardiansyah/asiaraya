@@ -61,11 +61,15 @@
           <div class="work-detail__carousel-viewport" data-work-carousel-viewport tabindex="-1">
             <div class="work-detail__carousel-track" data-work-carousel-track>
               @foreach ($project['gallery'] as $index => $image)
-                <button type="button" class="work-detail__carousel-item" data-work-carousel-open
-                  data-work-carousel-index="{{ $index }}" data-work-lightbox-src="{{ $image }}"
+                <button type="button" class="work-detail__carousel-item work-detail__carousel-item--hover-cursor"
+                  data-work-carousel-open data-work-carousel-index="{{ $index }}"
+                  data-work-lightbox-src="{{ $image }}" data-work-pad-cursor
                   aria-label="Buka gambar {{ $index + 1 }} dari {{ count($project['gallery']) }}">
                   <img class="work-detail__carousel-img" src="{{ $image }}" alt="" width="800" height="800"
-                    loading="lazy" decoding="async">
+                    loading="lazy" decoding="async" draggable="false">
+                  <span class="work-pad__hover-cursor" data-work-pad-hover-cursor aria-hidden="true">
+                    <x-lucide-icon name="arrow-up-right" class="h-5 w-5 shrink-0" stroke-width="2" />
+                  </span>
                 </button>
               @endforeach
             </div>
