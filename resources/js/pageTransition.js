@@ -13,6 +13,26 @@ const normalizePath = (path) => {
 const isModifiedClick = (event) =>
     event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 
+const resetPageTransitionState = () => {
+    document.documentElement.classList.remove('is-page-leaving', 'is-page-enter-pending', 'is-page-entering');
+    document.body.classList.remove('is-page-transition-active');
+
+    document.querySelectorAll('[data-site-page] > *').forEach((child) => {
+        child.style.removeProperty('transform');
+        child.style.removeProperty('opacity');
+        child.style.removeProperty('pointer-events');
+    });
+};
+
+const restoreBfcachePage = () => {
+    resetPageTransitionState();
+
+    document.querySelectorAll('[data-animate-inview]:not(.animate__animated)').forEach((element) => {
+        const motion = element.dataset.animate || 'fadeInUp';
+        element.classList.add('animate__animated', `animate__${motion}`);
+    });
+};
+
 export const initPageTransition = () => {
     const homePath = normalizePath(document.body?.dataset.homePath ?? '/');
     const studioPath = normalizePath(document.body?.dataset.studioPath ?? '/studio');
@@ -130,6 +150,14 @@ export const initPageTransition = () => {
             window.location.assign(href);
         }, LEAVE_MS);
     };
+
+    window.addEventListener('pagehide', resetPageTransitionState);
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            restoreBfcachePage();
+        }
+    });
 
     document.addEventListener('click', (event) => {
         if (isModifiedClick(event)) {

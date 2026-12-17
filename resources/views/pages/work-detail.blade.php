@@ -51,43 +51,54 @@
         </div>
       </div>
 
-      <div class="work-detail__split">
-        <figure class="work-detail__split-media">
-          <button type="button" class="work-detail__lightbox-trigger" data-work-lightbox
-            data-work-lightbox-src="{{ $project['gallery'][1] ?? $project['hero_image'] }}"
-            aria-label="Perbesar gambar">
-            <img src="{{ $project['gallery'][1] ?? $project['hero_image'] }}" alt="" class="work-detail__split-img"
-              width="900" height="1100" loading="lazy" decoding="async">
+      <section class="work-detail__carousel" data-work-detail-carousel aria-label="Galeri proyek">
+        <div class="work-detail__carousel-shell">
+          <button type="button" class="work-detail__carousel-nav work-detail__carousel-nav--prev"
+            data-work-carousel-prev aria-label="Galeri sebelumnya">
+            <x-lucide-icon name="chevron-left" class="h-5 w-5" stroke-width="2" />
           </button>
-        </figure>
-      </div>
 
-      <div class="work-detail__duo">
-        <figure class="work-detail__duo-item work-detail__duo-item--narrow">
-          <button type="button" class="work-detail__lightbox-trigger" data-work-lightbox
-            data-work-lightbox-src="{{ $project['gallery'][2] ?? $project['hero_image'] }}"
-            aria-label="Perbesar gambar">
-            <img src="{{ $project['gallery'][2] ?? $project['hero_image'] }}" alt="" class="work-detail__duo-img"
-              width="720" height="960" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="work-detail__duo-item">
-          <button type="button" class="work-detail__lightbox-trigger" data-work-lightbox
-            data-work-lightbox-src="{{ $project['gallery'][3] ?? $project['hero_image'] }}"
-            aria-label="Perbesar gambar">
-            <img src="{{ $project['gallery'][3] ?? $project['hero_image'] }}" alt="" class="work-detail__duo-img"
-              width="960" height="960" loading="lazy" decoding="async">
-          </button>
-        </figure>
-      </div>
+          <div class="work-detail__carousel-viewport" data-work-carousel-viewport tabindex="-1">
+            <div class="work-detail__carousel-track" data-work-carousel-track>
+              @foreach ($project['gallery'] as $index => $image)
+                <button type="button" class="work-detail__carousel-item" data-work-carousel-open
+                  data-work-carousel-index="{{ $index }}" data-work-lightbox-src="{{ $image }}"
+                  aria-label="Buka gambar {{ $index + 1 }} dari {{ count($project['gallery']) }}">
+                  <img class="work-detail__carousel-img" src="{{ $image }}" alt="" width="800" height="800"
+                    loading="lazy" decoding="async">
+                </button>
+              @endforeach
+            </div>
+          </div>
 
-      <figure class="work-detail__feature">
-        <button type="button" class="work-detail__lightbox-trigger" data-work-lightbox
-          data-work-lightbox-src="{{ $project['gallery'][4] ?? $project['hero_image'] }}" aria-label="Perbesar gambar">
-          <img src="{{ $project['gallery'][4] ?? $project['hero_image'] }}" alt="" class="work-detail__feature-img"
-            width="1920" height="1080" loading="lazy" decoding="async">
-        </button>
-      </figure>
+          <button type="button" class="work-detail__carousel-nav work-detail__carousel-nav--next"
+            data-work-carousel-next aria-label="Galeri berikutnya">
+            <x-lucide-icon name="chevron-right" class="h-5 w-5" stroke-width="2" />
+          </button>
+        </div>
+      </section>
+
+      <nav class="work-detail__pager" aria-label="Navigasi works">
+        @if ($prev)
+          <a href="{{ route('works.show', $prev['slug']) }}" class="work-detail__pager-link work-detail__pager-link--start lowercase">
+            {{ $prev['title'] }}
+          </a>
+        @else
+          <span></span>
+        @endif
+
+        <a href="{{ route('works') }}" class="work-detail__pager-link work-detail__pager-link--center lowercase">
+          all works
+        </a>
+
+        @if ($next)
+          <a href="{{ route('works.show', $next['slug']) }}"
+            class="work-detail__pager-link work-detail__pager-link--end lowercase">
+            {{ $next['title'] }}
+          </a>
+        @endif
+      </nav>
+
     </div>
   </article>
 @endsection

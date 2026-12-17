@@ -7,11 +7,14 @@ import { initPageTransition } from './pageTransition.js';
 import { initWorksCatalog } from './worksCatalog.js';
 import { initWorkDetail } from './workDetail.js';
 import { initWorkDetailLightbox } from './workDetailLightbox.js';
+import { initWorkDetailCarousel } from './workDetailCarousel.js';
 import { initInsightDetail } from './insightDetail.js';
 import { initCursorFollower } from './cursorFollower.js';
 import { initSmoothScroll } from './smoothScroll.js';
 import { initLucideIcons } from './lucide/initLucideIcons.js';
 import { initWorkPadHoverCursor } from './workPadHoverCursor.js';
+import { initHoverIconFollower } from './hoverIconFollower.js';
+import { initExpertiseServiceHover } from './expertiseServiceHover.js';
 
 const initSiteHeaderScroll = () => {
     const header = document.querySelector('[data-site-header]');
@@ -162,7 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initWorksCatalog();
     initWorkDetail();
     initWorkDetailLightbox();
+    initWorkDetailCarousel();
     initInsightDetail();
     initLucideIcons();
     initWorkPadHoverCursor();
+    initHoverIconFollower();
+    initExpertiseServiceHover();
 });

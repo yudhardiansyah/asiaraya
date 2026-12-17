@@ -117,11 +117,16 @@
         <span class="hero-word hero-word--5">Asia Raya Studio Arsitektur menciptakan ruang</span>
         <span class="hero-word hero-word--6">dimana cahaya, bentuk, dan emosi bertemu.</span>
       </p>
-      <a href="#about" data-scroll-duration="1.65"
-        class="hero-word hero-word--7 shrink-0 text-lg font-bold text-black/70 transition-opacity hover:opacity-60 md:ml-auto md:text-right">
-        <span class="inline-flex items-center gap-1.5">
+      <a href="#about" data-scroll-duration="1.65" data-hover-icon-root
+        class="hero-scroll-link hero-word hero-word--7 shrink-0 text-lg font-bold text-black/70 transition-opacity hover:opacity-60 md:ml-auto md:text-right">
+        <span class="hero-scroll-link__label inline-flex items-center gap-1.5">
           Scroll to Explore
-          <x-lucide-icon name="arrow-down" class="h-5 w-5 shrink-0" stroke-width="2.5" aria-hidden="true" />
+          <span class="hero-scroll-link__icon-slot inline-flex h-8 w-8 shrink-0 items-center justify-center"
+            data-hover-icon-bounds aria-hidden="true">
+            <span class="hero-scroll-link__icon" data-hover-icon>
+              <x-lucide-icon name="arrow-down" class="h-5 w-5 shrink-0" stroke-width="2.5" />
+            </span>
+          </span>
         </span>
       </a>
     </div>

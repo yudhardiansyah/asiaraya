@@ -82,7 +82,7 @@
     </div>
 
     <div class="site-footer__brand-wrap">
-      <p class="site-footer__brand" data-footer-brand>asia raya studio arsitektur</p>
+      <p class="site-footer__brand" data-footer-brand>asia raya studio</p>
     </div>
   </div>
 </footer>

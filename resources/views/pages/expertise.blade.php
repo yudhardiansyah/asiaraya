@@ -25,27 +25,31 @@
     </div>
   </section>
   {{-- End Section Hero --}}
-  <div class="expertise-page page-scroll relative z-10 mt-[100dvh] bg-[#F5F5F5] border-t border-black/10">
-    <section class="section-default section-default--no-pt expertise-page__block"
+  <div class="expertise-page page-scroll relative z-10 mt-[100dvh] border-t border-black/10">
+    <section class="section-default expertise-page__block expertise-page__block--services"
       aria-labelledby="expertise-services-label">
-      <div class="expertise-page__split">
-        <h2 id="expertise-services-label"
-          class="expertise-page__split-label text-xs sm:text-sm uppercase tracking-widest text-black/60">
-          layanan
-        </h2>
+      <h2 id="expertise-services-label"
+        class="expertise-page__services-eyebrow text-xs sm:text-sm uppercase tracking-widest text-black/60">
+        layanan
+      </h2>
 
+      <div class="expertise-page__services-stage">
         <div class="expertise-page__services" data-animate-inview data-animate="slideInUp">
           @foreach ($services as $service)
-            <article class="expertise-page__service">
-              <h3 class="expertise-page__service-title lowercase font-normal text-black">{{ $service['title'] }}</h3>
+            <article class="expertise-page__service" data-expertise-hover>
+              <h3 class="expertise-page__service-title lowercase font-light text-black">{{ $service['title'] }}</h3>
               <p class="expertise-page__service-body lowercase text-black/45">{{ $service['body'] }}</p>
+              <div class="expertise-page__hover-preview" data-expertise-hover-preview aria-hidden="true">
+                <img class="expertise-page__hover-preview-img" src="{{ $service['image'] }}" alt="" width="480"
+                  height="600" loading="lazy" decoding="async">
+              </div>
             </article>
           @endforeach
         </div>
       </div>
     </section>
 
-    <section class="section-default section-default--no-pt expertise-page__block expertise-page__block--sectors"
+    <section class="section-default expertise-page__block expertise-page__block--sectors"
       aria-labelledby="expertise-sectors-label">
       <div class="expertise-page__split">
         <h2 id="expertise-sectors-label"
@@ -55,7 +59,13 @@
 
         <ul class="expertise-page__sectors" data-animate-inview data-animate="slideInUp">
           @foreach ($sectors as $sector)
-            <li class="expertise-page__sector lowercase font-normal text-black">{{ $sector }}</li>
+            <li class="expertise-page__sector lowercase font-light text-black" data-expertise-hover>
+              {{ $sector['title'] }}
+              <div class="expertise-page__hover-preview" data-expertise-hover-preview aria-hidden="true">
+                <img class="expertise-page__hover-preview-img" src="{{ $sector['image'] }}" alt="" width="480"
+                  height="600" loading="lazy" decoding="async">
+              </div>
+            </li>
           @endforeach
         </ul>
       </div>
